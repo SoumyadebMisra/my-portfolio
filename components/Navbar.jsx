@@ -13,9 +13,9 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/#about' },
   { label: 'Experience', href: '/#experience' },
-  { label: 'Skills', href: '/#skills' },
   { label: 'Projects', href: '/#projects' },
-  { label: 'Resume', href: 'https://drive.google.com/file/d/19AkdOxX3Bx5k-QvgiUm1beTO5EdbbnZm/view?usp=sharing', external: true },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Resume', href: '/resume.pdf', external: true },
   { label: 'Contact', href: '/#contact' },
 ];
 
@@ -23,7 +23,7 @@ const socialLinks = [
   { href: 'https://www.linkedin.com/in/soumyadeb-misra-79734b21a/', icon: <FaLinkedinIn />, label: 'LinkedIn' },
   { href: 'https://github.com/SoumyadebMisra', icon: <FaGithub />, label: 'GitHub' },
   { href: '/#contact', icon: <AiOutlineMail />, label: 'Email', internal: true },
-  { href: 'https://drive.google.com/file/d/19AkdOxX3Bx5k-QvgiUm1beTO5EdbbnZm/view?usp=sharing', icon: <BsFillPersonLinesFill />, label: 'Resume' },
+  { href: '/resume.pdf', icon: <BsFillPersonLinesFill />, label: 'Resume' },
 ];
 
 const Navbar = () => {
@@ -152,7 +152,7 @@ const Navbar = () => {
 
               <div className='border-b border-slate-200 dark:border-dark-500 pb-6 mb-6'>
                 <p className='text-slate-600 dark:text-slate-400 text-sm'>
-                  Building scalable systems &amp; Voice AI
+                  RAG, LLM agents, and voice AI
                 </p>
               </div>
 

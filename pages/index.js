@@ -12,16 +12,16 @@ export default function Home() {
   return (
     <div>
       <Head>
-        <title>Soumyadeb Misra | Software Development Engineer</title>
+        <title>Soumyadeb Misra | AI Engineer</title>
         <meta name="google-site-verification" content="QVHGmtyp4DLqHqEIOsIKAylgktdmHIhXzEg-0dbtPaY" />
         <meta
           name='description'
-          content='Soumyadeb Misra — SDE I at Gupshup. Building high-scale APIs, Voice AI pipelines, and reliable backend systems. Previously at Jadavpur University, CSE.'
+          content='Soumyadeb Misra, Software Engineer at Gupshup in Gurgaon, India. I build RAG pipelines, LLM agents, and real-time voice AI. Explore DocTrail and my AI engineering work.'
         />
-        <meta name='keywords' content='Soumyadeb Misra, Software Developer, Backend Engineer, Voice AI, Python, Django, Node.js, Gupshup, Portfolio' />
+        <meta name='keywords' content='Soumyadeb Misra, AI Engineer, Applied AI, RAG, LLM Agents, Voice AI, Python, FastAPI, LangGraph, Gupshup, DocTrail' />
         <meta name='author' content='Soumyadeb Misra' />
-        <meta property='og:title' content='Soumyadeb Misra | Software Development Engineer' />
-        <meta property='og:description' content='SDE I at Gupshup — building scalable backend systems and Voice AI solutions.' />
+        <meta property='og:title' content='Soumyadeb Misra | AI Engineer' />
+        <meta property='og:description' content='RAG, LLM agents, and real-time voice AI. Explore my work at Gupshup and my DocTrail project.' />
         <meta property='og:type' content='website' />
         <link rel='canonical' href='https://soumyadeb-misra.vercel.app' />
         <link rel='icon' href='/fav.png' />
@@ -29,8 +29,8 @@ export default function Home() {
       <Main />
       <About />
       <Experience />
-      <Skills />
       <Projects />
+      <Skills />
       <Education />
       <Achievements />
       <Contact />

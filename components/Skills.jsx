@@ -4,58 +4,88 @@ import {
   SiPython, SiJavascript, SiCplusplus, SiPostgresql, SiMysql,
   SiMongodb, SiRedis, SiDjango, SiExpress, SiReact, SiNextdotjs,
   SiNginx, SiDocker, SiGit, SiGithub,
-  SiLinux, SiPostman, SiTailwindcss, SiNodedotjs
+  SiLinux, SiPostman, SiTailwindcss, SiNodedotjs, SiFastapi, SiKubernetes, SiGo
 } from 'react-icons/si';
 import { FaAws, FaJava } from 'react-icons/fa';
-import { HiOutlineMicrophone, HiOutlineServer, HiOutlineDatabase, HiOutlineCode, HiOutlineCloud, HiOutlineCog } from 'react-icons/hi';
+import { HiOutlineMicrophone, HiOutlineServer, HiOutlineDatabase, HiOutlineCode, HiOutlineCloud } from 'react-icons/hi';
 
 const skillCategories = [
+  {
+    title: 'Generative AI & Retrieval',
+    icon: <HiOutlineDatabase size={20} />,
+    skills: [
+      { name: 'Retrieval-Augmented Generation (RAG)' },
+      { name: 'LLM Agents' },
+      { name: 'LLM Evaluation' },
+      { name: 'LangGraph' },
+      { name: 'Prompt Engineering' },
+      { name: 'Text Embeddings' },
+      { name: 'Vector Search' },
+      { name: 'Hybrid Search' },
+      { name: 'BM25' },
+      { name: 'Cross-Encoder Reranking' },
+      { name: 'LiteLLM' },
+      { name: 'OpenAI API' },
+      { name: 'Ollama' },
+    ],
+  },
   {
     title: 'Languages',
     icon: <HiOutlineCode size={20} />,
     skills: [
       { name: 'Python', icon: <SiPython /> },
       { name: 'JavaScript', icon: <SiJavascript /> },
-      { name: 'Node.js', icon: <SiNodedotjs /> },
+      { name: 'Go', icon: <SiGo /> },
       { name: 'C++', icon: <SiCplusplus /> },
       { name: 'Java', icon: <FaJava /> },
       { name: 'SQL', icon: <SiPostgresql /> },
     ],
   },
   {
-    title: 'Frameworks',
+    title: 'Application Development',
     icon: <HiOutlineServer size={20} />,
     skills: [
+      { name: 'FastAPI', icon: <SiFastapi /> },
+      { name: 'Node.js', icon: <SiNodedotjs /> },
       { name: 'Django', icon: <SiDjango /> },
       { name: 'DRF', icon: <SiDjango /> },
       { name: 'Express.js', icon: <SiExpress /> },
       { name: 'React.js', icon: <SiReact /> },
       { name: 'Next.js', icon: <SiNextdotjs /> },
       { name: 'Tailwind', icon: <SiTailwindcss /> },
+      { name: 'Postman', icon: <SiPostman /> },
     ],
   },
   {
-    title: 'Voice AI & LLM',
+    title: 'Voice AI',
     icon: <HiOutlineMicrophone size={20} />,
     skills: [
       { name: 'Cartesia' },
       { name: 'Deepgram' },
       { name: 'ElevenLabs' },
-      { name: 'OpenAI SDK' },
-      { name: 'Anthropic SDK' },
-      { name: 'Voice AI' },
+      { name: 'Speech-to-Text (STT)' },
+      { name: 'Text-to-Speech (TTS)' },
+      { name: 'FreeSWITCH' },
+      { name: 'WebSockets' },
     ],
   },
   {
-    title: 'AWS Cloud',
+    title: 'Cloud & DevOps',
     icon: <HiOutlineCloud size={20} />,
     skills: [
+      { name: 'AWS EKS', icon: <FaAws /> },
+      { name: 'Docker', icon: <SiDocker /> },
+      { name: 'Kubernetes', icon: <SiKubernetes /> },
       { name: 'EC2', icon: <FaAws /> },
       { name: 'S3', icon: <FaAws /> },
       { name: 'SQS / SNS', icon: <FaAws /> },
       { name: 'Lambda', icon: <FaAws /> },
       { name: 'RDS / Aurora', icon: <FaAws /> },
       { name: 'CloudWatch', icon: <FaAws /> },
+      { name: 'Nginx', icon: <SiNginx /> },
+      { name: 'Git', icon: <SiGit /> },
+      { name: 'GitHub', icon: <SiGithub /> },
+      { name: 'Linux', icon: <SiLinux /> },
     ],
   },
   {
@@ -65,21 +95,10 @@ const skillCategories = [
       { name: 'PostgreSQL', icon: <SiPostgresql /> },
       { name: 'MySQL', icon: <SiMysql /> },
       { name: 'MongoDB', icon: <SiMongodb /> },
-      { name: 'Redis', icon: <SiRedis /> },
+      { name: 'Redis Streams', icon: <SiRedis /> },
+      { name: 'Chroma' },
+      { name: 'SQLite' },
       { name: 'Valkey' },
-    ],
-  },
-  {
-    title: 'Tools & Servers',
-    icon: <HiOutlineCog size={20} />,
-    skills: [
-      { name: 'Nginx', icon: <SiNginx /> },
-      { name: 'WebSockets' },
-      { name: 'FreeSWITCH' },
-      { name: 'Git', icon: <SiGit /> },
-      { name: 'GitHub', icon: <SiGithub /> },
-      { name: 'Postman', icon: <SiPostman /> },
-      { name: 'Linux', icon: <SiLinux /> },
     ],
   },
 ];

@@ -1,243 +1,121 @@
-%-------------------------
-% Resume in Latex
-% Author : Abey George
-% Based off of: https://github.com/sb2nov/resume
-% License : MIT
-%------------------------
+% Compile with XeLaTeX or Tectonic using the Carlito fonts in TeX Live.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=15mm,right=15mm,top=15mm,bottom=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[sfdefault]{carlito}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \newcommand{\wordgap}{\space}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Carlito}[
+    Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+    Ligatures=NoCommon, Kerning=Off, WordSpace=1.26]
+  % Encode a literal space in both font weights for PDF text extractors.
+  \newcommand{\wordgap}{\char"0020\relax}
+\fi
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1B2938}
+\definecolor{navy}{HTML}{102E48}
+\definecolor{accent}{HTML}{006963}
+\definecolor{muted}{HTML}{43586A}
+\definecolor{rulecolor}{HTML}{ACC5CA}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Soumyadeb Misra - AI Engineer},
+  pdfauthor={Soumyadeb Misra},
+  pdfsubject={AI Engineering Resume}
+}
 
-\documentclass[letterpaper,11pt]{article}
-
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\usepackage{fontawesome5}
-\usepackage{multicol}
-\usepackage{graphicx}
-\setlength{\multicolsep}{-3.0pt}
-\setlength{\columnsep}{-1pt}
-\input{glyphtounicode}
-
-\RequirePackage{tikz}
-\RequirePackage{xcolor}
-\RequirePackage{fontawesome}
-\usepackage{tikz}
-\usetikzlibrary{svg.path}
-
-
-\definecolor{cvblue}{HTML}{0E5484}
-\definecolor{black}{HTML}{130810}
-\definecolor{darkcolor}{HTML}{0F4539}
-\definecolor{cvgreen}{HTML}{3BD80D}
-\definecolor{taggreen}{HTML}{00E278}
-\definecolor{SlateGrey}{HTML}{2E2E2E}
-\definecolor{LightGrey}{HTML}{666666}
-\colorlet{name}{black}
-\colorlet{tagline}{darkcolor}
-\colorlet{heading}{darkcolor}
-\colorlet{headingrule}{cvblue}
-\colorlet{accent}{darkcolor}
-\colorlet{emphasis}{SlateGrey}
-\colorlet{body}{LightGrey}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.6in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1.19in}
-\addtolength{\topmargin}{-.7in}
-\addtolength{\textheight}{1.4in}
-
-\urlstyle{same}
-
-\raggedbottom
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
 \raggedright
-\setlength{\tabcolsep}{0in}
+\raggedbottom
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
-% Ensure that generate pdf is machine readable/ATS parsable
-\pdfgentounicode=1
-
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
-}
-
-\newcommand{\classesList}[4]{
-    \item\small{
-        {#1 #2 #3 #4 \vspace{-2pt}}
-  }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{\large#1} & \textbf{\small #2} \\
-      \textit{\large#3} & \textit{\small #4} \\
-      
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
-
-\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-
-\newcommand\sbullet[1][.5]{\mathbin{\vcenter{\hbox{\scalebox{#1}{$\bullet$}}}}}
-
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% Separate paragraphs keep text in reading order when extracted from the PDF.
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{13pt}%
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{accent}#1\par}%
+  \vspace{3pt}{\color{rulecolor}\hrule height 0.65pt}\vspace{6pt}}
+\newcommand{\entry}[3]{%
+  {\fontsize{13}{15}\selectfont\bfseries\color{navy}#1}%
+  \quad{\color{muted}#2}\hfill{\color{muted}#3}\par}
+\newcommand{\point}[1]{%
+  \par\addvspace{5pt}%
+  \hangindent=13pt\hangafter=1%
+  \makebox[13pt][l]{\color{accent}\textbullet}#1\par}
+\newcommand{\skill}[2]{%
+  \par\addvspace{2pt}\hangindent=84pt\hangafter=1%
+  \makebox[84pt][l]{\color{navy}\bfseries #1\wordgap}#2\par}
+\newcommand{\link}[2]{\href{#1}{\color{accent}#2}}
+\newcommand{\highlight}[1]{\unskip\wordgap\textbf{#1}\wordgap\ignorespaces}
+\newcommand{\sep}{\hfill{\color{rulecolor}\textbar}\hfill}
+\newcommand{\docrev}{8b6334d664050c5bf2de3c8f5c190e1f12c0e6bc}
+\newcommand{\doctrail}{https://github.com/SoumyadebMisra/DocTrail}
 
 \begin{document}
+\color{ink}
+\fontsize{11.4}{14.4}\selectfont
 
-%----------HEADING----------
-\begin{center}
-    {\Huge \scshape Soumyadeb Misra} \\ \vspace{1pt}
-    Kolkata, West Bengal \\ \vspace{1pt}
-    \small \href{tel:+917430875344}{ \raisebox{-0.1\height}\faPhone\ \underline{+91-7430875344} ~}
-    \href{mailto:misrasoumya0802@gmail.com}{\raisebox{-0.2\height}\faEnvelope\  \underline{misrasoumya0802@gmail.com}} ~
-    \href{https://www.linkedin.com/in/soumyadeb-misra-79734b21a/}{\raisebox{-0.2\height}\faLinkedinSquare\ \underline{LinkedIn}} ~
-    \href{https://github.com/SoumyadebMisra}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
-    \href{https://soumyadeb-misra.vercel.app/}{\raisebox{-0.2\height}\faLink\ \underline{Portfolio}}
-    \vspace{-8pt}
-\end{center}
+{\fontsize{29}{32}\selectfont\bfseries\color{navy}Soumyadeb\wordgap Misra}%
+\hfill{\fontsize{17}{20}\selectfont\bfseries\color{accent}AI Engineer}\par
+\vspace{4pt}
+{\fontsize{10.8}{13}\selectfont
+  \href{tel:+917430875344}{+91\wordgap 7430875344}\sep
+  \href{mailto:misrasoumya0802@gmail.com}{misrasoumya0802@gmail.com}\sep
+  \link{https://github.com/SoumyadebMisra}{github.com/SoumyadebMisra}\sep
+  \link{https://www.linkedin.com/in/soumyadeb-misra-79734b21a/}{LinkedIn}\sep
+  \link{https://soumyadeb-misra.vercel.app/}{Portfolio}\par}
 
+\cvsection{WORK EXPERIENCE}
+\entry{Gupshup}{Software Engineer I\quad\textbar\quad Gurgaon, India}{July 2024 - Present}
 
-%-----------EXPERIENCE-----------
-\section{EXPERIENCE}
-  \resumeSubHeadingListStart
+\point{Co-developed a real-time voice AI SDK using Node.js and WebSockets for speech recognition and synthesis. Tuned audio chunk sizes to keep end-to-end latency \highlight{below 800 ms} at \highlight{100 concurrent calls} in production. Verified stability at 400 concurrent calls in stress tests.}
 
-    \resumeSubheading
-      {Gupshup}{July 2024 -- Present}
-      {\textbf{Software Development Engineer I}}{Bengaluru, India}
-      \resumeItemListStart
+\point{Built a retrieval-augmented generation (RAG) pipeline that embedded production microservice logs across \highlight{4 severity levels} (ERROR, WARN, INFO, DEBUG). Each ERROR event triggered a vector search for related logs to ground the LLM's root-cause analysis.}
 
-        \resumeItem{\normalsize{\textbf{High-Scale API Optimization:} Re-engineered bulk number allocation REST APIs by optimizing SQL query execution plans and streamlining code logic to minimize database round-trips per iteration; \textbf{reduced API latency by 30\%} and implemented a robust, multi-tier error handling framework to ensure transactional integrity and system resilience.}}
+\point{Developed \highlight{2 LLM agents} for incident remediation. One opened merge requests and the other ran automated tests and checked logs for regressions. Required human approval to deploy to \highlight{\mbox{1 canary server}} and \highlight{24 hours} of healthy operation before fleet-wide rollout.}
 
-        \resumeItem{\normalsize{\textbf{Platform Reliability \& Automation:} Architected a Python-based intelligent recovery system for voice platform infrastructure (FreeSWITCH); integrated automated health checks, SIP originate validation, and real-time Slack alerting, ensuring \textbf{99.9\% service uptime} and eliminating manual intervention for memory leaks.}}
+\point{Helped sustain \highlight{99.9\% uptime} on the voice platform by automating FreeSWITCH recovery in Python with health checks and SIP test calls.}
 
-        \resumeItem{\normalsize{\textbf{Voice AI Orchestration (POC):} Developed an end-to-end Voice AI SDK, benchmarking audio chunking strategies to achieve \textbf{$<$800ms end-to-end latency}; integrated LLM-based TTS/STT pipelines via WebSockets and ElevenLabs APIs for seamless, real-time human-like interactions.}}
+\point{Optimized SQL queries and reduced database round trips to cut latency by \highlight{30\%} for APIs that allocate phone numbers in bulk.}
 
-        \resumeItem{\normalsize{\textbf{Backend Architecture:} Engineered IVR listing services with API-key authentication; implemented comprehensive \textbf{database-level audit logging} across user management modules and resolved business-critical timezone synchronization bugs in scheduling engines.}}
+\point{Migrated customer workloads from dedicated servers to isolated Kubernetes pods on Amazon EKS, reducing the infrastructure footprint by \highlight{66\%} with no downtime.}
 
-        \resumeItem{\normalsize{\textbf{SDLC \& Leadership:} Contributed to system design discussions, performed rigorous code reviews, and mentored junior engineers on \textbf{Clean Code} principles and scalable RESTful architecture.}}
+\cvsection{PROJECTS}
+\entry{DocTrail}{RAG for versioned documents and spreadsheets}{%
+  \link{\doctrail/blob/\docrev/docs/format-retrieval-results.md}{Retrieval}\quad
+  \link{\doctrail/blob/\docrev/docs/16-langgraph-orchestration.md}{Benchmarks}\quad
+  \link{\doctrail/tree/\docrev}{GitHub}}
 
-      \resumeItemListEnd
+\point{Built a FastAPI workspace with versioned citations. Used \highlight{LangGraph} to route policy questions to hybrid search and calculations to SQLite, running both in parallel for mixed queries.}
 
-  \resumeSubHeadingListEnd
-\vspace{-12pt}
+\point{Added BM25 to MiniLM vector search using reciprocal rank fusion. On 10 labeled Markdown queries, hybrid search raised \highlight{Precision@5 from 86\% to 96\%} and Recall@5 from 70\% to 78\%.}
 
-%-----------EDUCATION-----------
-\section{EDUCATION}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Jadavpur University}{Sept 2020 -- June 2024}
-      {B.E. -- \textbf{Computer Science \& Engineering} (SGPA: 8.81)}{Kolkata, India}
-      \resumeItemListStart
-        \resumeItem{\normalsize{Relevant Coursework: Data Structures \& Algorithms, DBMS, Operating Systems, OOP, Computer Networks}}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
-\vspace{-5pt}
+\point{Cut local median latency by \highlight{12\%} for policy lookup, \highlight{70\%} for spreadsheet counts, and \highlight{38\%} for mixed queries by shortening graph paths and caching workbooks (80 warm runs per case).}
 
+\vspace{8pt}
+\entry{NeuralQueue}{Distributed scheduling for LLM inference}{\link{https://github.com/SoumyadebMisra/NeuralQueue}{GitHub}}
 
-%-----------PROJECTS-----------
-\section{PROJECTS}
-    \vspace{-5pt}
-    \resumeSubHeadingListStart
+\point{Scheduled jobs across four Redis Streams queues based on priority, wait time, and estimated compute cost. Streamed OpenAI and Gemini responses to clients through LiteLLM and WebSockets.}
 
-       \resumeProjectHeading
-          {\href{https://vid-fest.vercel.app/}{\textbf{\large{\underline{Vid Fest}}} {\raisebox{-0.1\height}\faExternalLink }} $|$ \large{\underline{MongoDB $\cdot$ Express.js $\cdot$ React.js $\cdot$ Node.js $\cdot$ JWT Auth}}}{June 2023}
-          \resumeItemListStart
-            \resumeItem{\normalsize{Full-stack \textbf{MERN} video sharing platform with \textbf{JWT authentication}, video upload/streaming, comments, and real-time audience interaction; RESTful backend with MongoDB persistence.}}
-            \resumeItem{\textcolor{accent}{\href{https://github.com/stream2026/Vid-Fest-Backend}{\underline{\normalsize{Backend}}}}} ~
-            \resumeItem{\textcolor{accent}{\href{https://github.com/stream2026/Vid-Fest_Frontend}{\underline{\normalsize{Frontend}}}}}
-          \resumeItemListEnd
+\point{Prevented duplicate job claims with atomic PostgreSQL updates. Added a recovery loop that checks every 30 seconds and requeues jobs stuck in processing for more than five minutes.}
 
-       \resumeProjectHeading
-          {\href{https://campgrounds-eaz4.onrender.com/}{\textbf{\large{\underline{campGrounds}}} {\raisebox{-0.1\height}\faExternalLink }} $|$ \large{\underline{Express.js $\cdot$ MongoDB $\cdot$ Passport.js $\cdot$ Cloudinary}}}{2022}
-          \resumeItemListStart
-            \resumeItem{\normalsize{Full-stack campground listing platform built on Node.js using Express. Features include Passport.js authentication, interactive Mapbox maps, and Cloudinary for robust image storage.}}
-            \resumeItem{\textcolor{accent}{\href{https://github.com/SoumyadebMisra/campGrounds}{\underline{\normalsize{Code}}}}}
-          \resumeItemListEnd
+\cvsection{TECHNICAL SKILLS}
+\skill{Languages}{Python, SQL, Go, JavaScript, C++, Java}
+\skill{Generative AI}{LangGraph, LLM agents, prompt engineering, LLM evaluation, OpenAI API, Ollama, LiteLLM}
+\skill{Retrieval}{RAG, embeddings, Sentence Transformers, Chroma, BM25, hybrid search, reranking}
+\skill{Voice AI}{Speech-to-text (STT), text-to-speech (TTS), Deepgram, ElevenLabs, FreeSWITCH}
+\skill{Backend \& data}{FastAPI, Node.js, REST APIs, WebSockets, PostgreSQL, Redis, SQLite, RabbitMQ}
+\skill{Infrastructure}{AWS (EKS, EC2, S3, SQS, Lambda), Docker, Kubernetes, Linux, Git, CI/CD}
 
-       \resumeProjectHeading
-          {\href{https://connectsm.netlify.app/}{\textbf{\large{\underline{Connect}}} {\raisebox{-0.1\height}\faExternalLink }} $|$ \large{\underline{React.js $\cdot$ Tailwind CSS $\cdot$ Sanity.io $\cdot$ Google Auth}}}{2022}
-          \resumeItemListStart
-            \resumeItem{\normalsize{Social image-sharing networking site enabled with robust Google OAuth authentication. Features categorized real-time feeds powered by a Sanity.io headless CMS backend.}}
-          \resumeItemListEnd
-
-    \resumeSubHeadingListEnd
-\vspace{-12pt}
-
-
-%-----------TECHNICAL SKILLS-----------
-\section{TECHNICAL SKILLS}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{\normalsize{Languages:}}{ \normalsize{Python, JavaScript (ES6+, Node.js), C++, Java, SQL}} \\
-     \textbf{\normalsize{Frameworks:}}{ \normalsize{Django, Django REST Framework, Express.js, React.js, Next.js}} \\
-     \textbf{\normalsize{Voice AI \& LLM:}}{ \normalsize{Cartesia, Deepgram, ElevenLabs, OpenAI/Anthropic SDKs, Voice AI Orchestration}} \\
-     \textbf{\normalsize{AWS:}}{ \normalsize{EC2, S3, SQS, SNS, Lambda, RDS, Aurora, CloudWatch}} \\
-     \textbf{\normalsize{Databases:}}{ \normalsize{PostgreSQL, MySQL, MongoDB, Redis, Valkey}} \\
-     \textbf{\normalsize{Tools \& Servers:}}{ \normalsize{Nginx, FreeSWITCH, uWSGI, Uvicorn, PM2, Git, GitHub, Postman, Linux/Bash}} \\
-     \textbf{\normalsize{Concepts:}}{ \normalsize{REST APIs, Event-Driven Architecture, Pub/Sub, Caching, CI/CD, Microservices}} \\
-    }}
- \end{itemize}
- \vspace{-15pt}
-
-%-----------ACHIEVEMENTS---------------
-\section{ACHIEVEMENTS}
-\resumeItemListStart
-    \resumeItem{\normalsize{Google Kickstart Round G \textbf{2022} $|$ Rank - \textbf{2025} \href{https://drive.google.com/file/d/1XiAeBao1RJKzIclkJ124O35rVYAEprz1/view?usp=sharing}{\raisebox{-0.1\height}\faExternalLink}}}
-    \resumeItem{\normalsize{Google Kickstart Round E \textbf{2022} $|$ Rank - \textbf{3246} \href{https://drive.google.com/file/d/1XiAeBao1RJKzIclkJ124O35rVYAEprz1/view?usp=sharing}{\raisebox{-0.1\height}\faExternalLink}}}
-    \resumeItem{\normalsize{JEE Advanced All-India Rank -- \textbf{5789} $|$ WBJEE All-India Rank -- \textbf{173}}}
-    \resumeItem{\normalsize{Finalist in \textbf{Productathon 2022} \href{https://drive.google.com/file/d/1jZIwkHOhi3yYrjM9RRhXphR2mm_T7PkC/view?usp=sharing}{\raisebox{-0.1\height}\faExternalLink}}}
-\resumeItemListEnd
-\vspace{-10pt}
-
-
-%-----------EXTRACURRICULAR---------------
-\section{EXTRACURRICULAR}
-    \resumeSubHeadingListStart
-        \resumeSubheading{Head Boy in High School}{March 2018 -- April 2020}{}{}
-        \vspace{-15pt} 
-            \resumeItemListStart
-                \resumeItem{\normalsize{Led the student council; managed school-wide events, inter-house competitions, and administrative coordination.}}
-            \resumeItemListEnd
-    \resumeSubHeadingListEnd
+\cvsection{EDUCATION}
+\entry{Jadavpur University}{Kolkata, India}{09/2020 - 06/2024}
+B.E. - \highlight{Computer Science \& Engineering} (SGPA: 8.81)\par
 
 \end{document}

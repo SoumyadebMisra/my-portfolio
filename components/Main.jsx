@@ -6,10 +6,9 @@ import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const roles = [
-  'Software Development Engineer',
-  'Backend Architect',
+  'AI Engineer',
+  'Backend Engineer',
   'Voice AI Developer',
-  'Full-Stack Builder',
 ];
 
 const Main = () => {
@@ -47,7 +46,7 @@ const Main = () => {
     { href: 'https://www.linkedin.com/in/soumyadeb-misra-79734b21a/', icon: <FaLinkedinIn />, label: 'LinkedIn' },
     { href: 'https://github.com/SoumyadebMisra', icon: <FaGithub />, label: 'GitHub' },
     { href: '/#contact', icon: <AiOutlineMail />, label: 'Email', external: false },
-    { href: 'https://drive.google.com/file/d/19AkdOxX3Bx5k-QvgiUm1beTO5EdbbnZm/view?usp=sharing', icon: <BsFillPersonLinesFill />, label: 'Resume' },
+    { href: '/resume.pdf', icon: <BsFillPersonLinesFill />, label: 'Resume' },
   ];
 
   return (
@@ -68,7 +67,7 @@ const Main = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className='uppercase text-sm tracking-[0.3em] text-slate-600 dark:text-slate-400 mb-4'
           >
-            Building scalable systems &amp; intelligent solutions
+            Gurgaon, India
           </motion.p>
 
           <motion.h1
@@ -99,8 +98,8 @@ const Main = () => {
             transition={{ duration: 0.6, delay: 0.8 }}
             className='py-4 text-slate-600 dark:text-slate-400 sm:max-w-[70%] m-auto text-lg leading-relaxed'
           >
-            SDE I at Gupshup — engineering high-scale APIs, Voice AI pipelines,
-            and platform reliability systems that power millions of interactions.
+            Software Engineer at Gupshup. I build retrieval-augmented generation (RAG) pipelines,
+            LLM agents, and real-time voice AI systems.
           </motion.p>
 
           <motion.div

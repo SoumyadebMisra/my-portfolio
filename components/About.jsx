@@ -6,7 +6,7 @@ import AboutImg from '../public/assets/sm.jpg';
 import { HiOutlineBriefcase, HiOutlineAcademicCap, HiOutlineCode } from 'react-icons/hi';
 
 const stats = [
-  { icon: <HiOutlineBriefcase size={24} />, value: '1.5+', label: 'Years Experience' },
+  { icon: <HiOutlineBriefcase size={24} />, value: '2+', label: 'Years of Experience' },
   { icon: <HiOutlineCode size={24} />, value: '5+', label: 'Projects Built' },
   { icon: <HiOutlineAcademicCap size={24} />, value: '8.81', label: 'SGPA' },
 ];
@@ -39,20 +39,18 @@ const About = () => {
           >
             <div className='glass-card p-8'>
               <p className='text-slate-700 dark:text-slate-300 leading-relaxed text-lg mb-4'>
-                I&apos;m a <span className='text-slate-900 dark:text-white font-semibold'>Software Development Engineer</span> at{' '}
-                <span className='gradient-text font-semibold'>Gupshup</span>, where I build high-scale backend systems,
-                Voice AI pipelines, and platform reliability tools that power millions of interactions daily.
+                I&apos;m a <span className='text-slate-900 dark:text-white font-semibold'>Software Engineer</span> at{' '}
+                <span className='gradient-text font-semibold'>Gupshup</span>. My work spans real-time voice AI,
+                retrieval over production logs, and LLM agents for incident remediation.
               </p>
               <p className='text-slate-600 dark:text-slate-400 leading-relaxed mb-4'>
                 I graduated with a B.E. in Computer Science &amp; Engineering from{' '}
                 <span className='text-slate-800 dark:text-slate-200 font-medium'>Jadavpur University</span> (2020–2024).
-                My expertise spans Python, JavaScript/Node.js, Django, AWS cloud services, and real-time 
-                Voice AI orchestration with LLM-based TTS/STT pipelines.
+                I work with Python, FastAPI, Node.js, PostgreSQL, Redis, Docker, and AWS EKS.
               </p>
               <p className='text-slate-600 dark:text-slate-400 leading-relaxed mb-6'>
-                I&apos;m passionate about clean architecture, API performance optimization, and building
-                developer tools that solve real problems at scale. When I&apos;m not coding, you&apos;ll
-                find me playing chess or following cricket.
+                I&apos;m interested in Applied AI roles focused on RAG, LLM agents, or voice AI.
+                Outside work, I play chess and follow cricket.
               </p>
               <Link href='/#projects'>
                 <p className='text-accent-primary dark:text-accent-glow hover:text-slate-900 dark:hover:text-white transition-colors duration-300 cursor-pointer inline-flex items-center gap-2'>

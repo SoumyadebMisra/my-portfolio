@@ -39,7 +39,7 @@ const Contact = () => {
             <div className='glass-card p-8 h-full flex flex-col justify-between'>
               <div>
                 <h3 className='text-xl font-bold text-slate-900 dark:text-white mb-1'>Soumyadeb Misra</h3>
-                <p className='text-accent-primary dark:text-accent-glow font-medium mb-6'>Software Development Engineer I</p>
+                <p className='text-accent-primary dark:text-accent-glow font-medium mb-6'>Software Engineer I</p>
 
                 <div className='space-y-4 text-slate-600 dark:text-slate-400 text-sm'>
                   <div className='flex items-center gap-3'>
@@ -58,7 +58,7 @@ const Contact = () => {
                     <div className='w-8 h-8 rounded-lg bg-accent-primary/15 flex items-center justify-center flex-shrink-0'>
                       <HiOutlineLocationMarker className='text-accent-primary' size={16} />
                     </div>
-                    <span>Bengaluru, India</span>
+                    <span>Gurgaon, India</span>
                   </div>
                 </div>
               </div>
@@ -71,7 +71,7 @@ const Contact = () => {
                     { href: 'https://github.com/SoumyadebMisra', icon: <FaGithub />, label: 'GitHub' },
                     { href: 'mailto:misrasoumya0802@gmail.com', icon: <AiOutlineMail />, label: 'Email' },
                     {
-                      href: 'https://drive.google.com/file/d/19AkdOxX3Bx5k-QvgiUm1beTO5EdbbnZm/view?usp=sharing',
+                      href: '/resume.pdf',
                       icon: <BsFillPersonLinesFill />,
                       label: 'Resume',
                     },

@@ -5,37 +5,37 @@ import { HiOutlineBriefcase, HiOutlineChevronRight } from 'react-icons/hi';
 const experiences = [
   {
     company: 'Gupshup',
-    role: 'Software Development Engineer I',
-    location: 'Bengaluru, India',
-    period: 'July 2024 — Present',
+    role: 'Software Engineer I',
+    location: 'Gurgaon, India',
+    period: 'July 2024 – Present',
     highlights: [
       {
-        title: 'High-Scale API Optimization',
+        title: 'Real-Time Voice AI',
         description:
-          'Re-engineered bulk number allocation REST APIs by optimizing SQL execution plans and minimizing database round-trips; reduced API latency by 30% with a robust multi-tier error handling framework.',
+          'Co-developed a voice AI SDK using Node.js and WebSockets. Tuned audio chunk sizes to keep end-to-end latency below 800 ms at 100 concurrent calls in production and verified stability at 400 concurrent calls in stress tests.',
       },
       {
-        title: 'Platform Reliability & Automation',
+        title: 'RAG for Incident Triage',
         description:
-          'Architected a Python-based intelligent recovery system for FreeSWITCH voice infrastructure with automated health checks, SIP validation, and real-time Slack alerting — achieving 99.9% uptime.',
+          'Embedded production microservice logs across four severity levels (ERROR, WARN, INFO, DEBUG). Each ERROR event triggered a vector search for related logs to ground an LLM’s root-cause analysis.',
       },
       {
-        title: 'Voice AI Orchestration (POC)',
+        title: 'LLM Agents for Incident Remediation',
         description:
-          'Developed an end-to-end Voice AI SDK, benchmarking audio chunking strategies to achieve <800ms end-to-end latency; integrated LLM-based TTS/STT pipelines via WebSockets and ElevenLabs APIs for seamless, real-time human-like interactions.',
+          'Built two LLM agents. One opened merge requests, and the other ran automated tests and checked logs for regressions. Human approval gated deployment to one canary server, which had to stay healthy for 24 hours before a wider rollout.',
       },
       {
-        title: 'Backend Architecture',
+        title: 'Platform Reliability',
         description:
-          'Engineered IVR listing services with API-key authentication, implemented database-level audit logging, and resolved critical timezone synchronization bugs in scheduling engines.',
+          'Automated FreeSWITCH recovery with Python health checks and SIP test calls, helping sustain 99.9% uptime on the voice platform.',
       },
       {
-        title: 'SDLC & Leadership',
+        title: 'API and Infrastructure Optimization',
         description:
-          'Contributed to system design discussions, performed rigorous code reviews, and mentored junior engineers on Clean Code principles and scalable RESTful architecture.',
+          'Cut bulk phone number allocation API latency by 30% through SQL optimization. Migrated customer workloads to isolated Kubernetes pods on Amazon EKS, reducing the infrastructure footprint by 66% with no downtime.',
       },
     ],
-    techs: ['Python', 'Django', 'PostgreSQL', 'AWS', 'FreeSWITCH', 'Redis', 'Voice AI'],
+    techs: ['Python', 'Node.js', 'RAG', 'LLM Agents', 'WebSockets', 'FreeSWITCH', 'PostgreSQL', 'AWS EKS'],
   },
 ];
 
@@ -100,8 +100,8 @@ const Experience = () => {
                     >
                       <HiOutlineChevronRight className='text-accent-primary mt-1.5 flex-shrink-0' size={14} />
                       <div>
-                        <span className='text-slate-900 dark:text-white font-semibold'>{item.title}: </span>
-                        <span className='text-slate-700 dark:text-slate-400'>{item.description}</span>
+                        <h4 className='text-slate-900 dark:text-white font-semibold'>{item.title}</h4>
+                        <p className='text-slate-700 dark:text-slate-400'>{item.description}</p>
                       </div>
                     </motion.div>
                   ))}
